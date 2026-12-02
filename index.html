@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#c93a24">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Recipes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>Robert's Recipes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, practical kitchen companion — reads at arm's length with floury hands
+   IDEA: a tabbed recipe card pinned above the stove, with a cook-along mode
+   PICTURE: the dish photo, large; the live ingredient list and steps are the tool
+   COLOUR and TYPE: white ground, charcoal ink, tomato red accent, basil green for done; Young Serif titles, Figtree text
+   LAYOUT: library grid → recipe: hero, meta chips, ingredients beside method (stacked on phone), full-screen cook mode */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#16130f);--card:light-dark(#f6f3ef,#221e19);--ink:light-dark(#1d1b18,#f3eee7);
+--mute:light-dark(#6b645b,#a99f92);--line:light-dark(#e6e0d8,#3a332b);--acc:light-dark(#c93a24,#ff6a4d);
+--acc-ink:#fff;--ok:light-dark(#3f7d4e,#7cc48c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1.08;text-wrap:balance;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.wrap{max-width:1100px;margin:0 auto;padding:max(clamp(18px,4vw,40px),env(safe-area-inset-top)) max(4vw,16px,env(safe-area-inset-right)) 120px max(4vw,16px,env(safe-area-inset-left))}
+.top{display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.top h1{font-size:clamp(34px,6vw,48px)}
+.search{flex:1 1 240px;max-width:340px;height:46px;border-radius:23px;border:1px solid var(--line);background:var(--card);padding:0 18px;font-size:16px;color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:18px}
+.tile{all:unset;cursor:pointer;display:block;border-radius:18px;overflow:hidden;background:var(--card);transition:transform .2s}
+.tile:hover{transform:translateY(-3px)}.tile:focus-visible{outline:3px solid var(--acc)}
+.tile .ph{aspect-ratio:4/3}.tile div.tx{padding:14px 16px 16px}.tile h3{font-size:21px}
+.tile p{margin:6px 0 0;color:var(--mute);font-size:14px}
+.ph{width:100%;display:block;object-fit:cover;background:linear-gradient(135deg,var(--acc),#e8913a)}
+.ph.none{display:grid;place-items:center;color:#fff;font:64px "Young Serif",serif}
+.empty{color:var(--mute);padding:40px 0}
+.back{background:none;border:0;padding:10px 0;color:var(--mute);font-weight:600;min-height:44px}
+.hero{border-radius:22px;overflow:hidden;aspect-ratio:16/8;margin:6px 0 22px}
+.hero .ph{height:100%}
+.rt{font-size:clamp(32px,6vw,50px)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 8px}
+.chip{background:var(--card);border-radius:99px;padding:7px 14px;font-size:14px;white-space:nowrap}
+.chip b{font-weight:700}
+.src{color:var(--mute);font-size:14px}.src a{color:var(--acc)}
+.cookbtn{margin:20px 0 8px;background:var(--acc);color:var(--acc-ink);border:0;border-radius:99px;padding:0 26px;height:52px;font-weight:700;font-size:17px}
+.cols{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,48px);margin-top:26px}
+@media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}.hero{aspect-ratio:4/3}}
+.sec h2{font-size:28px;margin-bottom:12px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+.step{display:flex;align-items:center;border:1px solid var(--line);border-radius:99px;overflow:hidden}
+.step button{background:none;border:0;width:44px;height:44px;font-size:22px}
+.step span{min-width:84px;text-align:center;font-weight:600;font-size:15px}
+.tog{background:var(--card);border:1px solid var(--line);border-radius:99px;height:44px;padding:0 16px;font-size:15px;font-weight:600}
+.tog[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grp{font-weight:700;font-size:13px;color:var(--mute);margin:16px 0 4px}
+ul.ing{list-style:none;margin:0;padding:0}
+ul.ing li{border-bottom:1px solid var(--line)}
+ul.ing label{display:flex;gap:12px;align-items:flex-start;padding:11px 2px;cursor:pointer}
+ul.ing input{appearance:none;flex:none;width:22px;height:22px;border:2px solid var(--line);border-radius:6px;margin:1px 0 0;display:grid;place-items:center}
+ul.ing input:checked{background:var(--ok);border-color:var(--ok)}
+ul.ing input:checked::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px)}
+ul.ing input:checked+span{color:var(--mute);text-decoration:line-through}
+.q{font-weight:700;white-space:nowrap}
+ol.meth{list-style:none;margin:0;padding:0;counter-reset:s}
+ol.meth li{counter-increment:s;display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;padding:14px 0;border-bottom:1px solid var(--line);cursor:pointer}
+ol.meth li::before{content:counter(s);width:34px;height:34px;border-radius:50%;background:var(--card);display:grid;place-items:center;font-weight:700}
+ol.meth li.done::before{content:"✓";background:var(--ok);color:#fff}
+ol.meth li.done .st{opacity:.55}
+.st h3{font:700 17px Figtree,sans-serif;margin-bottom:2px}
+.st p{margin:0}
+.tbtn{margin-top:8px;background:none;border:1.5px solid var(--acc);color:var(--acc);border-radius:99px;height:38px;padding:0 14px;font-weight:700;font-size:14px}
+.notes{margin-top:30px;background:var(--card);border-radius:18px;padding:20px 22px}
+.notes ul{margin:8px 0 0;padding-left:20px}.notes li{margin:6px 0}
+.timers{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);display:flex;gap:8px;flex-wrap:wrap;justify-content:center;z-index:30;width:max-content;max-width:94vw}
+.tm{background:var(--ink);color:var(--bg);border-radius:99px;padding:0 8px 0 16px;height:46px;display:flex;align-items:center;gap:10px;font-weight:700;box-shadow:0 6px 24px #0004;font-variant-numeric:tabular-nums}
+.tm.ring{background:var(--acc);color:#fff;animation:pulse 1s infinite}
+.tm button{background:none;border:0;color:inherit;width:34px;height:34px;font-size:18px}
+@keyframes pulse{50%{transform:scale(1.05)}}
+@media(prefers-reduced-motion:reduce){.tm.ring{animation:none}.tile{transition:none}}
+.cook{position:fixed;inset:0;background:var(--bg);z-index:20;display:none;flex-direction:column;padding:max(16px,env(safe-area-inset-top)) max(5vw,18px) 90px}
+.cook.on{display:flex}
+.ch{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.ch span{color:var(--mute);font-weight:600}
+.x{background:var(--card);border:0;border-radius:99px;height:44px;padding:0 18px;font-weight:700}
+.prog{height:5px;background:var(--line);border-radius:3px;margin:14px 0 0;overflow:hidden}.prog i{display:block;height:100%;background:var(--acc);transition:width .3s}
+.cb{flex:1;overflow:auto;display:flex;flex-direction:column;justify-content:center;max-width:760px;margin:0 auto;width:100%;padding:20px 0}
+.cb h2{font-size:clamp(30px,6vw,46px);margin-bottom:16px}
+.cb p{font-size:clamp(20px,3.4vw,26px);line-height:1.45;margin:0}
+.cb .tbtn{height:48px;font-size:16px;margin-top:22px;align-self:flex-start}
+.cb .used{margin-top:22px;color:var(--mute);font-size:16px}
+.nav{display:flex;gap:12px;max-width:760px;margin:0 auto;width:100%}
+.nav button{flex:1;height:58px;border-radius:16px;border:0;font-weight:700;font-size:17px;background:var(--card)}
+.nav button.n{background:var(--acc);color:#fff}
+.nav button:disabled{opacity:.35}
+</style>
+</head>
+<body>
+<main class="wrap" id="app"><p class="empty">Loading recipes…</p></main>
+<section class="cook" id="cook" aria-label="Cook mode"></section>
+<div class="timers" id="timers"></div>
+<script>
+{
+/* ===== RECIPES — add new ones to this array ===== */
+let RECIPES=[];
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const store={get(k,d){try{const v=localStorage.getItem("rb:"+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem("rb:"+k,JSON.stringify(v))}catch(e){}}};
+const S={serves:{},metric:store.get("metric",false),checked:store.get("checked",{}),done:store.get("done",{}),q:""};
+const app=$("#app");
+
+const FR=[[0,""],[1/8,"⅛"],[1/4,"¼"],[1/3,"⅓"],[1/2,"½"],[2/3,"⅔"],[3/4,"¾"],[1,""]];
+function frac(x){const w=Math.floor(x),r=x-w;let b=FR[0];for(const f of FR)if(Math.abs(f[0]-r)<Math.abs(b[0]-r))b=f;
+ const W=b[0]===1?w+1:w;return (W?W:"")+(b[1]&&W?" ":"")+b[1]||"0"}
+function round(x){return x>=100?Math.round(x/5)*5:x>=10?Math.round(x):Math.round(x*10)/10}
+function qty(it,f){if(it.q==null)return"";let q=it.q*f,u=it.u||"";
+ if(u==="oz"){q*=28.35;u="g"}else if(u==="lb"){q*=453.6;u="g"}
+ if(S.metric&&u==="cup"){q*=240;u="ml"}
+ if(u==="g"&&q>=1000){q=Math.round(q/50)/20;u="kg"}
+ const n=u==="kg"?q:(u==="g"||u==="ml")?round(q):frac(q);return n+(u?" "+u:"")}
+function mins(r){return (r.prep||0)+(r.cook||0)}
+function pic(r,cls){return r.img?`<img class="ph ${cls||""}" src="${esc(r.img)}" alt="${esc(r.title)}" onerror="this.outerHTML='<div class=&quot;ph none ${cls||""}&quot;>${esc(r.title[0])}</div>'">`:`<div class="ph none ${cls||""}">${esc(r.title[0])}</div>`}
+
+function home(){
+ const q=S.q.toLowerCase();
+ const list=RECIPES.filter(r=>!q||(r.title+" "+r.cuisine+" "+r.groups.flatMap(g=>g.items.map(i=>i.t)).join(" ")).toLowerCase().includes(q));
+ app.innerHTML=`<div class="top"><h1>Recipes</h1><input class="search" id="q" type="search" placeholder="Search recipes or ingredients" value="${esc(S.q)}" aria-label="Search"></div>
+ <div class="grid">${list.map(r=>`<button class="tile" data-id="${esc(r.id)}">${pic(r)}<div class="tx"><h3>${esc(r.title)}</h3><p>${[mins(r)?mins(r)+" min":"",r.serves?"Serves "+r.serves:"",r.difficulty||""].filter(Boolean).map(esc).join(" · ")}</p></div></button>`).join("")||`<p class="empty">No recipes match “${esc(S.q)}”.</p>`}</div>`;
+ const i=$("#q");i.oninput=()=>{S.q=i.value;const p=i.selectionStart;home();const n=$("#q");n.focus();n.setSelectionRange(p,p)};
+ app.querySelectorAll(".tile").forEach(b=>b.onclick=()=>location.hash=b.dataset.id);
+ document.title="Robert's Recipes";
+}
+
+function recipe(r){
+ const sv=S.serves[r.id]||r.serves,f=sv/r.serves,ck=S.checked[r.id]||{},dn=S.done[r.id]||{};
+ app.innerHTML=`<button class="back" id="back">← All recipes</button>
+ <div class="hero">${pic(r)}</div>
+ <h1 class="rt">${esc(r.title)}</h1>
+ <div class="chips">${mins(r)?`<span class="chip"><b>${mins(r)} min</b> total</span><span class="chip">Prep ${r.prep} · Cook ${r.cook}</span>`:""}${r.difficulty?`<span class="chip">${esc(r.difficulty)}</span>`:""}${r.cuisine?`<span class="chip">${esc(r.cuisine)}</span>`:""}${r.kcal?`<span class="chip">~${r.kcal} kcal/serving</span>`:""}</div>
+ ${r.source?`<div class="src">From <a href="${esc(r.source)}" target="_blank" rel="noopener">${esc(r.site)}</a></div>`:""}
+ <button class="cookbtn" id="go">Start cooking</button>
+ <div class="cols">
+  <section class="sec"><h2>Ingredients</h2>
+   <div class="bar"><div class="step"><button id="mn" aria-label="Fewer servings">−</button><span>${sv} serving${sv>1?"s":""}</span><button id="pl" aria-label="More servings">+</button></div>
+   <button class="tog" id="met" aria-pressed="${S.metric}">Cups → ml</button>${Object.keys(ck).length?`<button class="tog" id="clr">Clear ticks</button>`:""}</div>
+   ${r.groups.map((g,gi)=>`<div class="grp">${esc(g.name)}</div><ul class="ing">${g.items.map((it,ii)=>{const k=gi+"."+ii;return`<li><label><input type="checkbox" data-k="${k}" ${ck[k]?"checked":""}><span>${it.q!=null?`<span class="q">${esc(qty(it,f))}</span> `:""}${esc(it.t)}</span></label></li>`}).join("")}</ul>`).join("")}
+  </section>
+  <section class="sec"><h2>Method</h2><ol class="meth">${r.steps.map((s,i)=>`<li data-i="${i}" class="${dn[i]?"done":""}"><div class="st"><h3>${esc(s.h)}</h3><p>${esc(s.t)}</p>${s.min?`<button class="tbtn" data-i="${i}">⏱ ${esc(s.lbl||s.min+" min")}</button>`:""}</div></li>`).join("")}</ol>
+  ${r.notes?.length?`<div class="notes"><h2 style="font-size:24px">Notes</h2><ul>${r.notes.map(n=>`<li>${esc(n)}</li>`).join("")}</ul></div>`:""}</section>
+ </div>`;
+ document.title=r.title;
+ $("#back").onclick=()=>location.hash="home";
+ $("#go").onclick=()=>cook(r,0);
+ $("#mn").onclick=()=>{S.serves[r.id]=Math.max(1,sv-1);recipe(r)};
+ $("#pl").onclick=()=>{S.serves[r.id]=Math.min(24,sv+1);recipe(r)};
+ $("#met").onclick=()=>{S.metric=!S.metric;store.set("metric",S.metric);recipe(r)};
+ const c=$("#clr");if(c)c.onclick=()=>{S.checked[r.id]={};store.set("checked",S.checked);recipe(r)};
+ app.querySelectorAll("ul.ing input").forEach(x=>x.onchange=()=>{(S.checked[r.id]??={})[x.dataset.k]=x.checked;if(!x.checked)delete S.checked[r.id][x.dataset.k];store.set("checked",S.checked)});
+ app.querySelectorAll("ol.meth li").forEach(li=>li.onclick=e=>{if(e.target.closest(".tbtn"))return;const d=(S.done[r.id]??={});d[li.dataset.i]=!d[li.dataset.i];li.classList.toggle("done",d[li.dataset.i]);store.set("done",S.done)});
+ app.querySelectorAll(".tbtn").forEach(b=>b.onclick=()=>{const s=r.steps[b.dataset.i];startTimer(s.h,s.min)});
+ scrollTo(0,0);
+}
+
+/* cook mode */
+let wake=null;const ck=$("#cook");
+async function lock(on){try{if(on&&navigator.wakeLock)wake=await navigator.wakeLock.request("screen");else if(wake){wake.release();wake=null}}catch(e){}}
+function cook(r,i){
+ const s=r.steps[i],n=r.steps.length;
+ ck.innerHTML=`<div class="ch"><span>Step ${i+1} of ${n}</span><button class="x" id="cx">Done</button></div>
+ <div class="prog"><i style="width:${(i+1)/n*100}%"></i></div>
+ <div class="cb"><h2>${esc(s.h)}</h2><p>${esc(s.t)}</p>${s.use?`<div class="used">Uses: ${esc(s.use)}</div>`:""}${s.min?`<button class="tbtn" id="ct">⏱ Start ${esc(s.lbl||s.min+" min")} timer</button>`:""}</div>
+ <div class="nav"><button id="cp" ${i?"":"disabled"}>Back</button><button class="n" id="cn">${i<n-1?"Next":"Finish"}</button></div>`;
+ ck.classList.add("on");lock(true);
+ $("#cx").onclick=close;
+ $("#cp").onclick=()=>cook(r,i-1);
+ $("#cn").onclick=()=>{(S.done[r.id]??={})[i]=true;store.set("done",S.done);i<n-1?cook(r,i+1):(close(),recipe(r))};
+ const t=$("#ct");if(t)t.onclick=()=>startTimer(s.h,s.min);
+ ck.onkeydown=e=>{if(e.key==="ArrowRight"&&i<n-1)cook(r,i+1);if(e.key==="ArrowLeft"&&i)cook(r,i-1);if(e.key==="Escape")close()};
+ $("#cn").focus();
+}
+function close(){ck.classList.remove("on");lock(false);const r=current();if(r)recipe(r)}
+
+/* timers */
+const T=[];let actx=null;
+function startTimer(name,m){try{actx??=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}
+ T.push({id:Date.now(),name,end:Date.now()+m*60000,ring:false});tick()}
+function beep(){if(!actx)return;try{const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=880;g.gain.setValueAtTime(.25,actx.currentTime);g.gain.exponentialRampToValueAtTime(.001,actx.currentTime+.5);o.connect(g).connect(actx.destination);o.start();o.stop(actx.currentTime+.5)}catch(e){}}
+function tick(){const now=Date.now(),box=$("#timers");
+ box.innerHTML=T.map(t=>{let l=Math.max(0,Math.ceil((t.end-now)/1000));if(!l&&!t.ring){t.ring=true}
+  return`<div class="tm ${t.ring?"ring":""}">${esc(t.name)} · ${t.ring?"Time's up":Math.floor(l/60)+":"+String(l%60).padStart(2,"0")}<button data-id="${t.id}" aria-label="Dismiss timer">✕</button></div>`}).join("");
+ box.querySelectorAll("button").forEach(b=>b.onclick=()=>{T.splice(T.findIndex(t=>t.id==b.dataset.id),1);tick()});
+ if(T.some(t=>t.ring)&&now%2000<1000)beep()}
+setInterval(()=>{if(T.length)tick()},1000);
+
+function current(){const h=location.hash.slice(1);return RECIPES.find(r=>r.id===h)}
+function route(){ck.classList.remove("on");const r=current();r?recipe(r):home()}
+addEventListener("hashchange",route);
+fetch("recipes.json",{cache:"no-cache"}).then(r=>r.json()).then(d=>{RECIPES=d;route()}).catch(()=>{app.innerHTML='<p class="empty">Could not load recipes. Check your connection.</p>'});
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+}
+</script>
+</body>
+</html>

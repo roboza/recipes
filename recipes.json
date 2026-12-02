@@ -1,0 +1,266 @@
+[
+ {
+  "id": "marry-me-chicken-pasta",
+  "title": "Marry Me Chicken Pasta",
+  "img": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiVBng1Al1TlyXKQ_lJruxFA1LE-KvMFND1VmYb3OTRJEEG3DXmIPHJ9K1_4BMO7or7cQIFffnuW1TgA-iyIcJfpddYvk1rfQ1AxnoBN-hsMTJczEu-mx1VFG3F1CnbWio9qIJyZ_kvHzoCfPEz30XlBrPHuTV3OtI6kVMJ1fVR0xh7oHsiB13jJgFI9Ac/w1000/1000125218.jpg",
+  "source": "https://www.fabsor.com/2026/08/marry-me-chicken-pasta-recipe.html",
+  "site": "fabsor.com",
+  "cuisine": "Italian-American",
+  "course": "Main course",
+  "difficulty": "Easy",
+  "serves": 4,
+  "prep": 10,
+  "cook": 20,
+  "kcal": 540,
+  "groups": [
+   {
+    "name": "For the chicken",
+    "items": [
+     {
+      "q": 2,
+      "t": "large boneless, skinless chicken breasts"
+     },
+     {
+      "q": 1,
+      "u": "tsp",
+      "t": "Italian seasoning"
+     },
+     {
+      "q": 0.5,
+      "u": "tsp",
+      "t": "garlic powder"
+     },
+     {
+      "q": 0.5,
+      "u": "tsp",
+      "t": "salt"
+     },
+     {
+      "q": 0.25,
+      "u": "tsp",
+      "t": "black pepper"
+     },
+     {
+      "q": 2,
+      "u": "tbsp",
+      "t": "olive oil"
+     }
+    ]
+   },
+   {
+    "name": "For the sauce and pasta",
+    "items": [
+     {
+      "q": 3,
+      "t": "cloves garlic, minced"
+     },
+     {
+      "q": 0.5,
+      "u": "cup",
+      "t": "chicken broth"
+     },
+     {
+      "q": 0.5,
+      "u": "cup",
+      "t": "heavy cream"
+     },
+     {
+      "q": 0.3333333333333333,
+      "u": "cup",
+      "t": "sun-dried tomatoes, chopped"
+     },
+     {
+      "q": 0.25,
+      "u": "tsp",
+      "t": "red pepper flakes (optional)"
+     },
+     {
+      "q": 0.5,
+      "u": "cup",
+      "t": "Parmesan, freshly grated"
+     },
+     {
+      "q": 225,
+      "u": "g",
+      "t": "penne or rigatoni"
+     },
+     {
+      "q": 1,
+      "u": "tbsp",
+      "t": "fresh basil, chopped"
+     },
+     {
+      "t": "Salt and black pepper, to taste"
+     },
+     {
+      "t": "Reserved pasta water, as needed"
+     }
+    ]
+   }
+  ],
+  "steps": [
+   {
+    "h": "Cook the pasta",
+    "t": "Boil the pasta until al dente. Before draining, keep about ½ cup of the cooking water.",
+    "use": "penne or rigatoni"
+   },
+   {
+    "h": "Season the chicken",
+    "t": "Coat the chicken breasts with the Italian seasoning, garlic powder, salt and pepper.",
+    "use": "chicken, Italian seasoning, garlic powder, salt, pepper"
+   },
+   {
+    "h": "Sear the chicken",
+    "t": "Heat the olive oil in a large skillet over medium heat. Cook the chicken 5–6 minutes per side until golden and 74°C (165°F) at the thickest part. Move to a plate to rest.",
+    "min": 6,
+    "lbl": "6 min per side",
+    "use": "olive oil"
+   },
+   {
+    "h": "Build the sauce",
+    "t": "In the same pan, sauté the garlic for about 1 minute. Pour in the broth and scrape up the browned bits, then stir in the cream, sun-dried tomatoes, chilli flakes and Parmesan.",
+    "min": 1,
+    "lbl": "Garlic 1 min",
+    "use": "garlic, broth, cream, sun-dried tomatoes, chilli flakes, Parmesan"
+   },
+   {
+    "h": "Simmer",
+    "t": "Simmer gently for 3–4 minutes until slightly thickened. Don't let it boil hard.",
+    "min": 4,
+    "lbl": "4 min"
+   },
+   {
+    "h": "Combine",
+    "t": "Slice the rested chicken into strips or bite-sized pieces and return it to the pan with the drained pasta. Toss to coat, loosening with pasta water if the sauce is too thick.",
+    "use": "reserved pasta water"
+   },
+   {
+    "h": "Finish and serve",
+    "t": "Season to taste, scatter over the basil and serve hot.",
+    "use": "basil, salt, pepper"
+   }
+  ],
+  "notes": [
+   "Boneless, skinless thighs work too and stay juicier — also cook to 74°C.",
+   "Freshly grated Parmesan melts more smoothly than pre-grated.",
+   "Leave out the chilli flakes for a milder dish.",
+   "Serve with garlic bread, a green salad, roasted veg or steamed broccoli.",
+   "Keeps 3 days in the fridge, airtight. Reheat gently with a splash of broth, milk, cream or pasta water."
+  ]
+ },
+ {
+  "id": "cajun-chicken-pasta",
+  "title": "One-Pan Creamy Sweet and Spicy Cajun Chicken Pasta",
+  "img": "",
+  "cuisine": "Cajun-style",
+  "course": "Main course",
+  "difficulty": "Easy",
+  "serves": 4,
+  "servesGuess": true,
+  "groups": [
+   {
+    "name": "Ingredients",
+    "items": [
+     {
+      "q": 1,
+      "u": "lb",
+      "t": "boneless, skinless chicken breast, sliced"
+     },
+     {
+      "q": 12,
+      "u": "oz",
+      "t": "fettuccine or penne"
+     },
+     {
+      "q": 2,
+      "u": "cup",
+      "t": "chicken broth"
+     },
+     {
+      "q": 1,
+      "u": "cup",
+      "t": "heavy cream"
+     },
+     {
+      "q": 0.5,
+      "u": "cup",
+      "t": "sweet chilli sauce"
+     },
+     {
+      "q": 1,
+      "u": "tbsp",
+      "t": "Cajun seasoning"
+     },
+     {
+      "q": 1,
+      "u": "tbsp",
+      "t": "honey"
+     },
+     {
+      "q": 1,
+      "u": "cup",
+      "t": "Parmesan, grated"
+     },
+     {
+      "q": 0.5,
+      "u": "cup",
+      "t": "mozzarella, shredded"
+     },
+     {
+      "q": 2,
+      "u": "tbsp",
+      "t": "cream cheese"
+     },
+     {
+      "q": 1,
+      "u": "tbsp",
+      "t": "olive oil or butter"
+     },
+     {
+      "q": 1,
+      "u": "tsp",
+      "t": "garlic powder"
+     },
+     {
+      "q": 0.5,
+      "u": "tsp",
+      "t": "smoked paprika"
+     },
+     {
+      "t": "Salt and pepper, to taste"
+     },
+     {
+      "t": "Green onions or parsley, to garnish (optional)"
+     }
+    ]
+   }
+  ],
+  "steps": [
+   {
+    "h": "Brown the chicken",
+    "t": "Heat the oil or butter in a large pan over medium heat. Add the chicken and season with the Cajun seasoning, garlic powder, smoked paprika, salt and pepper. Cook until golden and cooked through.",
+    "use": "chicken, oil or butter, Cajun seasoning, garlic powder, smoked paprika, salt, pepper"
+   },
+   {
+    "h": "Simmer the pasta",
+    "t": "Add the broth, cream, sweet chilli sauce, honey and uncooked pasta. Bring to the boil, then reduce the heat and simmer, stirring now and then, until the pasta is cooked — about 10–12 minutes.",
+    "min": 12,
+    "lbl": "10–12 min",
+    "use": "broth, cream, sweet chilli sauce, honey, pasta"
+   },
+   {
+    "h": "Make it creamy",
+    "t": "Stir in the Parmesan, mozzarella and cream cheese until the sauce is smooth and creamy.",
+    "use": "Parmesan, mozzarella, cream cheese"
+   },
+   {
+    "h": "Serve",
+    "t": "Serve warm, topped with green onions or parsley if you like.",
+    "use": "green onions or parsley"
+   }
+  ],
+  "notes": [
+   "Servings weren't stated in the original; 4 is an estimate based on 12 oz of pasta."
+  ]
+ }
+]
