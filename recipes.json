@@ -373,5 +373,123 @@
   "notes": [
    "Good variations: a breadcrumb topping or a different cheese blend."
   ]
+ },
+ {
+  "id": "milk-tart",
+  "title": "Milk Tart",
+  "cats": [
+   "Desserts"
+  ],
+  "img": "",
+  "cuisine": "South African",
+  "course": "Dessert",
+  "serves": 2,
+  "servesUnit": "tarts",
+  "groups": [
+   {
+    "name": "Crust",
+    "items": [
+     {
+      "q": 3,
+      "u": "tbsp",
+      "t": "flour"
+     },
+     {
+      "q": 1,
+      "u": "tbsp",
+      "t": "butter"
+     },
+     {
+      "q": 0.25,
+      "u": "tsp",
+      "t": "salt"
+     },
+     {
+      "q": 1,
+      "u": "tbsp",
+      "t": "sugar"
+     },
+     {
+      "q": 1,
+      "u": "tsp",
+      "t": "baking powder"
+     },
+     {
+      "q": 1,
+      "t": "egg"
+     }
+    ]
+   },
+   {
+    "name": "Filling",
+    "items": [
+     {
+      "q": 1,
+      "u": "L",
+      "t": "milk"
+     },
+     {
+      "q": 2,
+      "u": "tbsp",
+      "t": "butter"
+     },
+     {
+      "q": 4,
+      "u": "tbsp",
+      "t": "flour"
+     },
+     {
+      "q": 0.5,
+      "u": "tsp",
+      "t": "salt"
+     },
+     {
+      "q": 6,
+      "u": "tbsp",
+      "t": "sugar"
+     },
+     {
+      "q": 4,
+      "t": "eggs, well beaten"
+     },
+     {
+      "q": 2,
+      "u": "tbsp",
+      "t": "cornflour"
+     },
+     {
+      "q": 2,
+      "u": "tsp",
+      "t": "vanilla essence"
+     }
+    ]
+   }
+  ],
+  "steps": [
+   {
+    "h": "Make the dough",
+    "t": "Cream the butter and sugar. Add the egg and mix well. Add the sifted dry ingredients and mix to a firm dough.",
+    "use": "crust ingredients"
+   },
+   {
+    "h": "Line the dishes",
+    "t": "Line two pie dishes with the dough, pressing it in with the back of a spoon."
+   },
+   {
+    "h": "Bake the crusts",
+    "t": "Bake for 10 minutes at 180°C.",
+    "min": 10,
+    "lbl": "10 min"
+   },
+   {
+    "h": "Start the filling",
+    "t": "Boil the milk and butter. Mix the flour, cornflour, sugar and salt with the 4 well-beaten eggs…",
+    "use": "milk, butter, flour, cornflour, sugar, salt, eggs"
+   }
+  ],
+  "notes": [
+   "Handwritten family recipe. Makes two tarts.",
+   "The rest of the method is on the next page and still needs to be added."
+  ]
  }
 ]

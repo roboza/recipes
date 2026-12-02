@@ -140,7 +140,7 @@ function home(){
  const list=RECIPES.filter(r=>S.cat==="All"||(r.cats||[]).includes(S.cat)).filter(r=>!q||(r.cats||[]).join(" ").toLowerCase().includes(q)||(r.title+" "+r.cuisine+" "+r.groups.flatMap(g=>g.items.map(i=>i.t)).join(" ")).toLowerCase().includes(q));
  app.innerHTML=`<div class="top"><h1>Recipes</h1><input class="search" id="q" type="search" placeholder="Search recipes or ingredients" value="${esc(S.q)}" aria-label="Search"></div>
  <div class="cats" role="group" aria-label="Categories">${["All",...all].map(c=>`<button data-c="${esc(c)}" aria-pressed="${S.cat===c}">${esc(c)}${c==="All"?"":` <span style="opacity:.7">${RECIPES.filter(r=>(r.cats||[]).includes(c)).length}</span>`}</button>`).join("")}</div>
- <div class="grid">${list.map(r=>`<button class="tile" data-id="${esc(r.id)}">${pic(r)}<div class="tx">${(r.cats||[]).length?`<span class="tag">${esc(r.cats.join(" · "))}</span>`:""}<h3>${esc(r.title)}</h3><p>${[mins(r)?mins(r)+" min":"",r.serves?"Serves "+r.serves:"",r.difficulty||""].filter(Boolean).map(esc).join(" · ")}</p></div></button>`).join("")||`<p class="empty">${S.q?`No recipes match “${esc(S.q)}”.`:`No ${esc(S.cat.toLowerCase())} recipes yet.`}</p>`}</div>`;
+ <div class="grid">${list.map(r=>`<button class="tile" data-id="${esc(r.id)}">${pic(r)}<div class="tx">${(r.cats||[]).length?`<span class="tag">${esc(r.cats.join(" · "))}</span>`:""}<h3>${esc(r.title)}</h3><p>${[mins(r)?mins(r)+" min":"",r.serves?(r.servesUnit?"Makes "+r.serves+" "+r.servesUnit:"Serves "+r.serves):"",r.difficulty||""].filter(Boolean).map(esc).join(" · ")}</p></div></button>`).join("")||`<p class="empty">${S.q?`No recipes match “${esc(S.q)}”.`:`No ${esc(S.cat.toLowerCase())} recipes yet.`}</p>`}</div>`;
  const i=$("#q");i.oninput=()=>{S.q=i.value;const p=i.selectionStart;home();const n=$("#q");n.focus();n.setSelectionRange(p,p)};
  app.querySelectorAll(".tile").forEach(b=>b.onclick=()=>location.hash=b.dataset.id);
  app.querySelectorAll(".cats button").forEach(b=>b.onclick=()=>{S.cat=b.dataset.c;store.set("cat",S.cat);home()});
@@ -157,7 +157,7 @@ function recipe(r){
  <button class="cookbtn" id="go">Start cooking</button>
  <div class="cols">
   <section class="sec"><h2>Ingredients</h2>
-   <div class="bar"><div class="step"><button id="mn" aria-label="Fewer servings">−</button><span>${sv} serving${sv>1?"s":""}</span><button id="pl" aria-label="More servings">+</button></div>
+   <div class="bar"><div class="step"><button id="mn" aria-label="Fewer servings">−</button><span>${sv} ${r.servesUnit?(sv>1?r.servesUnit:r.servesUnit.replace(/s$/,"")):"serving"+(sv>1?"s":"")}</span><button id="pl" aria-label="More servings">+</button></div>
    <button class="tog" id="met" aria-pressed="${S.metric}">Cups → ml</button>${Object.keys(ck).length?`<button class="tog" id="clr">Clear ticks</button>`:""}</div>
    ${r.groups.map((g,gi)=>`<div class="grp">${esc(g.name)}</div><ul class="ing">${g.items.map((it,ii)=>{const k=gi+"."+ii;return`<li><label><input type="checkbox" data-k="${k}" ${ck[k]?"checked":""}><span>${it.q!=null?`<span class="q">${esc(qty(it,f))}</span> `:""}${esc(it.t)}</span></label></li>`}).join("")}</ul>`).join("")}
   </section>
