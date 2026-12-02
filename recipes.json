@@ -262,5 +262,107 @@
   "notes": [
    "Servings weren't stated in the original; 4 is an estimate based on 12 oz of pasta."
   ]
+ },
+ {
+  "id": "chicken-broccoli-pasta-bake",
+  "title": "Chicken Broccoli Pasta Bake",
+  "img": "images/chicken-broccoli-pasta-bake.jpg",
+  "cuisine": "Comfort food",
+  "course": "Main course",
+  "difficulty": "Easy",
+  "serves": 2,
+  "groups": [
+   {
+    "name": "Ingredients",
+    "items": [
+     {
+      "q": 8,
+      "u": "oz",
+      "t": "pasta (about 2 cups; penne or rotini)"
+     },
+     {
+      "q": 2,
+      "u": "cup",
+      "t": "cooked chicken, shredded or diced"
+     },
+     {
+      "q": 2,
+      "u": "cup",
+      "t": "broccoli florets (fresh or frozen)"
+     },
+     {
+      "q": 1,
+      "u": "cup",
+      "t": "heavy cream"
+     },
+     {
+      "q": 1,
+      "u": "cup",
+      "t": "chicken broth"
+     },
+     {
+      "q": 1,
+      "u": "cup",
+      "t": "cheddar, shredded (plus extra for topping)"
+     },
+     {
+      "q": 0.5,
+      "u": "cup",
+      "t": "Parmesan, grated"
+     },
+     {
+      "q": 2,
+      "t": "cloves garlic, minced"
+     },
+     {
+      "q": 1,
+      "u": "tsp",
+      "t": "Italian seasoning"
+     },
+     {
+      "t": "Salt and pepper, to taste"
+     }
+    ]
+   }
+  ],
+  "steps": [
+   {
+    "h": "Heat the oven and cook the pasta",
+    "t": "Preheat the oven to 190°C (375°F). Cook the pasta in salted boiling water until al dente, then drain and set aside.",
+    "use": "pasta"
+   },
+   {
+    "h": "Prepare the broccoli",
+    "t": "Fresh broccoli: blanch in boiling water for 1–2 minutes, then drain. Frozen: thaw and drain off the excess moisture.",
+    "min": 2,
+    "lbl": "Blanch 1–2 min",
+    "use": "broccoli"
+   },
+   {
+    "h": "Make the sauce",
+    "t": "In a large skillet over medium heat, sauté the garlic for 30 seconds. Add the cream and broth and stir to combine. Season with the Italian seasoning, salt and pepper and bring to a simmer. Stir in the cheddar and Parmesan until melted and smooth.",
+    "min": 0.5,
+    "lbl": "Garlic 30 sec",
+    "use": "garlic, cream, broth, Italian seasoning, salt, pepper, cheddar, Parmesan"
+   },
+   {
+    "h": "Assemble",
+    "t": "Combine the pasta, chicken and broccoli with the cheese sauce (in a large bowl or the skillet) and stir to coat. Tip into a greased 9×13-inch (23×33 cm) baking dish and scatter extra cheddar on top.",
+    "use": "chicken, extra cheddar"
+   },
+   {
+    "h": "Bake",
+    "t": "Bake uncovered for 20–25 minutes, until golden and bubbling on top.",
+    "min": 25,
+    "lbl": "20–25 min"
+   },
+   {
+    "h": "Serve",
+    "t": "Let it cool slightly before serving."
+   }
+  ],
+  "notes": [
+   "Good variations: a breadcrumb topping or a different cheese blend."
+  ]
  }
 ]
