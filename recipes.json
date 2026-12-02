@@ -2,6 +2,9 @@
  {
   "id": "marry-me-chicken-pasta",
   "title": "Marry Me Chicken Pasta",
+  "cats": [
+   "Pasta"
+  ],
   "img": "images/marry-me-chicken-pasta.jpg",
   "source": "https://www.fabsor.com/2026/08/marry-me-chicken-pasta-recipe.html",
   "site": "fabsor.com",
@@ -151,6 +154,9 @@
  {
   "id": "cajun-chicken-pasta",
   "title": "One-Pan Creamy Sweet and Spicy Cajun Chicken Pasta",
+  "cats": [
+   "Pasta"
+  ],
   "img": "images/cajun-chicken-pasta.jpg",
   "cuisine": "Cajun-style",
   "course": "Main course",
@@ -266,6 +272,9 @@
  {
   "id": "chicken-broccoli-pasta-bake",
   "title": "Chicken Broccoli Pasta Bake",
+  "cats": [
+   "Pasta"
+  ],
   "img": "images/chicken-broccoli-pasta-bake.jpg",
   "cuisine": "Comfort food",
   "course": "Main course",

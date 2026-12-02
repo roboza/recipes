@@ -33,6 +33,10 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 .wrap{max-width:1100px;margin:0 auto;padding:max(clamp(18px,4vw,40px),env(safe-area-inset-top)) max(4vw,16px,env(safe-area-inset-right)) 120px max(4vw,16px,env(safe-area-inset-left))}
 .top{display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:22px}
 .top h1{font-size:clamp(34px,6vw,48px)}
+.cats{display:flex;gap:8px;overflow-x:auto;margin:0 0 20px;padding-bottom:4px;scrollbar-width:none}
+.cats button{flex:none;height:40px;padding:0 16px;border-radius:99px;border:1px solid var(--line);background:none;font-weight:600;font-size:15px}
+.cats button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.tag{display:inline-block;font-size:12px;font-weight:700;color:var(--acc);margin-bottom:4px}
 .search{flex:1 1 240px;max-width:340px;height:46px;border-radius:23px;border:1px solid var(--line);background:var(--card);padding:0 18px;font-size:16px;color:var(--ink)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:18px}
 .tile{all:unset;cursor:pointer;display:block;border-radius:18px;overflow:hidden;background:var(--card);transition:transform .2s}
@@ -114,7 +118,8 @@ let RECIPES=[];
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const store={get(k,d){try{const v=localStorage.getItem("rb:"+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem("rb:"+k,JSON.stringify(v))}catch(e){}}};
-const S={serves:{},metric:store.get("metric",false),checked:store.get("checked",{}),done:store.get("done",{}),q:""};
+const CATS=["Pasta","Light dinner","Desserts"];
+const S={cat:store.get("cat","All"),serves:{},metric:store.get("metric",false),checked:store.get("checked",{}),done:store.get("done",{}),q:""};
 const app=$("#app");
 
 const FR=[[0,""],[1/8,"⅛"],[1/4,"¼"],[1/3,"⅓"],[1/2,"½"],[2/3,"⅔"],[3/4,"¾"],[1,""]];
@@ -131,11 +136,14 @@ function pic(r,cls){return r.img?`<img class="ph ${cls||""}" src="${esc(r.img)}"
 
 function home(){
  const q=S.q.toLowerCase();
- const list=RECIPES.filter(r=>!q||(r.title+" "+r.cuisine+" "+r.groups.flatMap(g=>g.items.map(i=>i.t)).join(" ")).toLowerCase().includes(q));
+ const all=[...new Set([...CATS,...RECIPES.flatMap(r=>r.cats||[])])];
+ const list=RECIPES.filter(r=>S.cat==="All"||(r.cats||[]).includes(S.cat)).filter(r=>!q||(r.cats||[]).join(" ").toLowerCase().includes(q)||(r.title+" "+r.cuisine+" "+r.groups.flatMap(g=>g.items.map(i=>i.t)).join(" ")).toLowerCase().includes(q));
  app.innerHTML=`<div class="top"><h1>Recipes</h1><input class="search" id="q" type="search" placeholder="Search recipes or ingredients" value="${esc(S.q)}" aria-label="Search"></div>
- <div class="grid">${list.map(r=>`<button class="tile" data-id="${esc(r.id)}">${pic(r)}<div class="tx"><h3>${esc(r.title)}</h3><p>${[mins(r)?mins(r)+" min":"",r.serves?"Serves "+r.serves:"",r.difficulty||""].filter(Boolean).map(esc).join(" · ")}</p></div></button>`).join("")||`<p class="empty">No recipes match “${esc(S.q)}”.</p>`}</div>`;
+ <div class="cats" role="group" aria-label="Categories">${["All",...all].map(c=>`<button data-c="${esc(c)}" aria-pressed="${S.cat===c}">${esc(c)}${c==="All"?"":` <span style="opacity:.7">${RECIPES.filter(r=>(r.cats||[]).includes(c)).length}</span>`}</button>`).join("")}</div>
+ <div class="grid">${list.map(r=>`<button class="tile" data-id="${esc(r.id)}">${pic(r)}<div class="tx">${(r.cats||[]).length?`<span class="tag">${esc(r.cats.join(" · "))}</span>`:""}<h3>${esc(r.title)}</h3><p>${[mins(r)?mins(r)+" min":"",r.serves?"Serves "+r.serves:"",r.difficulty||""].filter(Boolean).map(esc).join(" · ")}</p></div></button>`).join("")||`<p class="empty">${S.q?`No recipes match “${esc(S.q)}”.`:`No ${esc(S.cat.toLowerCase())} recipes yet.`}</p>`}</div>`;
  const i=$("#q");i.oninput=()=>{S.q=i.value;const p=i.selectionStart;home();const n=$("#q");n.focus();n.setSelectionRange(p,p)};
  app.querySelectorAll(".tile").forEach(b=>b.onclick=()=>location.hash=b.dataset.id);
+ app.querySelectorAll(".cats button").forEach(b=>b.onclick=()=>{S.cat=b.dataset.c;store.set("cat",S.cat);home()});
  document.title="Robert's Recipes";
 }
 
@@ -144,7 +152,7 @@ function recipe(r){
  app.innerHTML=`<button class="back" id="back">← All recipes</button>
  <div class="hero">${pic(r)}</div>
  <h1 class="rt">${esc(r.title)}</h1>
- <div class="chips">${mins(r)?`<span class="chip"><b>${mins(r)} min</b> total</span><span class="chip">Prep ${r.prep} · Cook ${r.cook}</span>`:""}${r.difficulty?`<span class="chip">${esc(r.difficulty)}</span>`:""}${r.cuisine?`<span class="chip">${esc(r.cuisine)}</span>`:""}${r.kcal?`<span class="chip">~${r.kcal} kcal/serving</span>`:""}</div>
+ <div class="chips">${(r.cats||[]).map(c=>`<span class="chip" style="background:var(--acc);color:#fff">${esc(c)}</span>`).join("")}${mins(r)?`<span class="chip"><b>${mins(r)} min</b> total</span><span class="chip">Prep ${r.prep} · Cook ${r.cook}</span>`:""}${r.difficulty?`<span class="chip">${esc(r.difficulty)}</span>`:""}${r.cuisine?`<span class="chip">${esc(r.cuisine)}</span>`:""}${r.kcal?`<span class="chip">~${r.kcal} kcal/serving</span>`:""}</div>
  ${r.source?`<div class="src">From <a href="${esc(r.source)}" target="_blank" rel="noopener">${esc(r.site)}</a></div>`:""}
  <button class="cookbtn" id="go">Start cooking</button>
  <div class="cols">

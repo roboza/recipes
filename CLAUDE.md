@@ -5,4 +5,5 @@ Robert sends recipes as a URL, pasted text, a share, or a photo. Add each one as
 - Weights: the app always shows lb/oz as g/kg. Store quantities as written; the page converts.
 - Steps with a stated cooking time get `min` (and a `lbl` like "10–12 min") so a timer appears.
 - Don't invent servings or times. If servings are missing, use a sensible estimate, set `servesGuess: true` and say so in `notes`.
+- Categories: give each recipe a `cats` list from Pasta, Light dinner, Desserts (more than one is fine). Judge it from the dish itself: a heavy cream pasta is Pasta, not Light dinner. Add a new category only if Robert asks, by adding it to `CATS` in index.html.
 - Images: try to save the recipe's photo into `images/<recipe-id>.jpg` and set `img` to that path. If the photo can't be downloaded, ask Robert to send it. In the meantime, point `img` at the source image URL if there is one.
