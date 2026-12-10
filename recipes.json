@@ -621,7 +621,9 @@
  {
   "id": "peri-peri-prawns",
   "title": "Peri-Peri Prawns",
-  "cats": [],
+  "cats": [
+   "Seafood"
+  ],
   "img": "images/peri-peri-prawns.jpg",
   "cuisine": "South African",
   "course": "Main course",
