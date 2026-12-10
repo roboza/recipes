@@ -778,5 +778,132 @@
    "Serves 4 is an estimate (800 g prawns); the original doesn't say.",
    "Great with roti, as in the photo, or rice."
   ]
+ },
+ {
+  "id": "thai-red-chicken-curry",
+  "title": "Creamy Thai Red Chicken Curry",
+  "cats": [
+   "Meat mains"
+  ],
+  "img": "",
+  "cuisine": "Thai-inspired",
+  "course": "Main course",
+  "difficulty": "Easy",
+  "serves": 4,
+  "servesGuess": true,
+  "groups": [
+   {
+    "name": "Ingredients",
+    "items": [
+     {
+      "q": 500,
+      "u": "g",
+      "t": "chicken breast, cut into chunks"
+     },
+     {
+      "q": 1,
+      "u": "tbsp",
+      "t": "oil"
+     },
+     {
+      "q": 1,
+      "t": "small onion, sliced"
+     },
+     {
+      "q": 2,
+      "t": "cloves garlic, minced"
+     },
+     {
+      "q": 1,
+      "u": "tbsp",
+      "t": "ginger, grated"
+     },
+     {
+      "q": 2,
+      "u": "tbsp",
+      "t": "Thai red curry paste"
+     },
+     {
+      "q": 1,
+      "u": "tsp",
+      "t": "paprika"
+     },
+     {
+      "q": 1,
+      "t": "can coconut milk (400 ml)"
+     },
+     {
+      "q": 1,
+      "u": "cup",
+      "t": "chicken stock"
+     },
+     {
+      "q": 1,
+      "u": "tsp",
+      "t": "brown sugar"
+     },
+     {
+      "q": 1,
+      "u": "tbsp",
+      "t": "soy sauce or fish sauce"
+     },
+     {
+      "q": 1,
+      "t": "red pepper, sliced"
+     },
+     {
+      "t": "Handful of fresh or baby spinach"
+     },
+     {
+      "t": "Salt and pepper, to taste"
+     },
+     {
+      "t": "Fresh coriander and lime wedges, to garnish"
+     }
+    ]
+   }
+  ],
+  "steps": [
+   {
+    "h": "Soften the onion",
+    "t": "Heat the oil in a pan and fry the onion until soft.",
+    "use": "oil, onion"
+   },
+   {
+    "h": "Fry the aromatics",
+    "t": "Add the garlic, ginger, paprika and red curry paste. Fry for 1 minute until fragrant.",
+    "min": 1,
+    "lbl": "1 min",
+    "use": "garlic, ginger, paprika, curry paste"
+   },
+   {
+    "h": "Build the sauce",
+    "t": "Pour in the coconut milk and stock, then stir in the sugar and soy sauce. Add the peppers and simmer for 5 minutes.",
+    "min": 5,
+    "lbl": "5 min",
+    "use": "coconut milk, stock, sugar, soy sauce, red pepper"
+   },
+   {
+    "h": "Cook the chicken",
+    "t": "Add the chicken and cook for 10–12 minutes until cooked through and tender.",
+    "min": 12,
+    "lbl": "10–12 min",
+    "use": "chicken"
+   },
+   {
+    "h": "Add the spinach",
+    "t": "Stir in the spinach and let it wilt. Season with salt and pepper.",
+    "use": "spinach, salt, pepper"
+   },
+   {
+    "h": "Serve",
+    "t": "Serve with basmati rice, garnished with coriander and lime wedges.",
+    "use": "coriander, lime"
+   }
+  ],
+  "notes": [
+   "Serves 4 is an estimate (500 g chicken); the original doesn't say.",
+   "Serve with basmati rice."
+  ]
  }
 ]
