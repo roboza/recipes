@@ -617,5 +617,164 @@
    "Serves 2 is an estimate (one steak each); the original doesn't say.",
    "Despite the name and photo, the recipe has no peppers — it's peppery from the black pepper. Add sliced red and yellow peppers with the onions if you want it like the picture."
   ]
+ },
+ {
+  "id": "peri-peri-prawns",
+  "title": "Peri-Peri Prawns",
+  "cats": [],
+  "img": "images/peri-peri-prawns.jpg",
+  "cuisine": "South African",
+  "course": "Main course",
+  "serves": 4,
+  "servesGuess": true,
+  "groups": [
+   {
+    "name": "For the prawns",
+    "items": [
+     {
+      "q": 800,
+      "u": "g",
+      "t": "tiger prawns"
+     },
+     {
+      "q": 2,
+      "u": "tbsp",
+      "t": "oil"
+     },
+     {
+      "q": 0.5,
+      "t": "lemon, juiced"
+     },
+     {
+      "q": 2,
+      "u": "tsp",
+      "t": "crushed garlic"
+     },
+     {
+      "q": 0.5,
+      "u": "tsp",
+      "t": "turmeric"
+     },
+     {
+      "q": 1,
+      "u": "tsp",
+      "t": "lemon pepper"
+     },
+     {
+      "q": 1,
+      "u": "tsp",
+      "t": "Kashmiri masala"
+     },
+     {
+      "q": 1,
+      "u": "tsp",
+      "t": "seafood masala"
+     },
+     {
+      "t": "Salt and pepper, to taste"
+     },
+     {
+      "q": 75,
+      "u": "ml",
+      "t": "mild sauce"
+     }
+    ]
+   },
+   {
+    "name": "For the creamy sauce",
+    "items": [
+     {
+      "t": "Butter and a little oil, for frying"
+     },
+     {
+      "q": 2,
+      "u": "tbsp",
+      "t": "butter"
+     },
+     {
+      "q": 1,
+      "u": "tsp",
+      "t": "crushed garlic"
+     },
+     {
+      "t": "Chopped chilli, to taste"
+     },
+     {
+      "q": 1,
+      "u": "tsp",
+      "t": "Kashmiri masala"
+     },
+     {
+      "q": 1,
+      "u": "tsp",
+      "t": "seafood masala"
+     },
+     {
+      "q": 0.5,
+      "t": "lemon, juiced"
+     },
+     {
+      "t": "Salt, to taste"
+     },
+     {
+      "q": 200,
+      "u": "ml",
+      "t": "cream"
+     },
+     {
+      "q": 100,
+      "u": "ml",
+      "t": "peri-peri sauce"
+     },
+     {
+      "t": "Fresh coriander, to garnish"
+     }
+    ]
+   }
+  ],
+  "steps": [
+   {
+    "h": "Clean the prawns",
+    "t": "Clean and devein the prawns, leaving the tails on.",
+    "use": "prawns"
+   },
+   {
+    "h": "Make the marinade",
+    "t": "In a bowl, combine the oil, lemon juice, garlic, lemon pepper, turmeric, Kashmiri masala, seafood masala, salt, pepper and mild sauce.",
+    "use": "marinade ingredients"
+   },
+   {
+    "h": "Marinate",
+    "t": "Add the prawns, coat well and marinate for at least 30 minutes.",
+    "min": 30,
+    "lbl": "30 min"
+   },
+   {
+    "h": "Fry the prawns",
+    "t": "Heat a pan over medium-high heat with a little oil and butter. Fry the prawns in batches for 3–4 minutes per side, until cooked through. Remove and set aside.",
+    "min": 4,
+    "lbl": "3–4 min per side",
+    "use": "oil and butter for frying"
+   },
+   {
+    "h": "Start the sauce",
+    "t": "In the same pan, melt the butter and add the garlic and chopped chilli. Add the Kashmiri masala, seafood masala, lemon juice and salt.",
+    "use": "butter, garlic, chilli, masalas, lemon juice, salt"
+   },
+   {
+    "h": "Simmer",
+    "t": "Stir in the cream and peri-peri sauce and simmer gently until creamy.",
+    "use": "cream, peri-peri sauce"
+   },
+   {
+    "h": "Finish and serve",
+    "t": "Return the prawns to the pan and coat them generously in the sauce. Garnish with coriander and serve warm.",
+    "use": "coriander"
+   }
+  ],
+  "notes": [
+   "Serves 4 is an estimate (800 g prawns); the original doesn't say.",
+   "Great with roti, as in the photo, or rice."
+  ]
  }
 ]
