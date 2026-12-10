@@ -905,5 +905,148 @@
    "Serves 4 is an estimate (500 g chicken); the original doesn't say.",
    "Serve with basmati rice."
   ]
+ },
+ {
+  "id": "beef-pineapple-stir-fry",
+  "title": "Beef and Pineapple Stir-Fry",
+  "cats": [
+   "Meat mains"
+  ],
+  "img": "",
+  "cuisine": "Asian-inspired",
+  "course": "Main course",
+  "difficulty": "Easy",
+  "serves": 4,
+  "groups": [
+   {
+    "name": "For the stir-fry",
+    "items": [
+     {
+      "q": 450,
+      "u": "g",
+      "t": "beef sirloin or flank steak, thinly sliced"
+     },
+     {
+      "q": 1,
+      "u": "cup",
+      "t": "fresh pineapple chunks"
+     },
+     {
+      "q": 1,
+      "t": "red pepper, sliced"
+     },
+     {
+      "q": 1,
+      "t": "green pepper, sliced"
+     },
+     {
+      "q": 1,
+      "t": "small onion, sliced"
+     },
+     {
+      "q": 2,
+      "t": "cloves garlic, minced"
+     },
+     {
+      "q": 2,
+      "u": "tbsp",
+      "t": "vegetable oil"
+     }
+    ]
+   },
+   {
+    "name": "For the sauce",
+    "items": [
+     {
+      "q": 3,
+      "u": "tbsp",
+      "t": "soy sauce"
+     },
+     {
+      "q": 2,
+      "u": "tbsp",
+      "t": "hoisin sauce"
+     },
+     {
+      "q": 1,
+      "u": "tbsp",
+      "t": "oyster sauce"
+     },
+     {
+      "q": 1,
+      "u": "tbsp",
+      "t": "rice vinegar"
+     },
+     {
+      "q": 1,
+      "u": "tbsp",
+      "t": "brown sugar (or honey)"
+     },
+     {
+      "q": 1,
+      "u": "tsp",
+      "t": "cornflour"
+     },
+     {
+      "q": 0.25,
+      "u": "cup",
+      "t": "water"
+     }
+    ]
+   },
+   {
+    "name": "To garnish (optional)",
+    "items": [
+     {
+      "t": "Chopped green onions"
+     },
+     {
+      "t": "Sesame seeds"
+     }
+    ]
+   }
+  ],
+  "steps": [
+   {
+    "h": "Mix the sauce",
+    "t": "Whisk together the soy sauce, hoisin, oyster sauce, rice vinegar, brown sugar, cornflour and water. Set aside.",
+    "use": "sauce ingredients"
+   },
+   {
+    "h": "Sear the beef",
+    "t": "Heat 1 tbsp oil in a large pan or wok over medium-high heat. Sear the beef until browned but not fully cooked, about 2–3 minutes. Remove and set aside.",
+    "min": 3,
+    "lbl": "2–3 min",
+    "use": "beef, 1 tbsp oil"
+   },
+   {
+    "h": "Garlic and onion",
+    "t": "Add the remaining oil and sauté the garlic and onion for 1–2 minutes.",
+    "min": 2,
+    "lbl": "1–2 min",
+    "use": "garlic, onion, remaining oil"
+   },
+   {
+    "h": "Peppers and pineapple",
+    "t": "Add the peppers and pineapple and stir-fry for another 3–4 minutes.",
+    "min": 4,
+    "lbl": "3–4 min",
+    "use": "peppers, pineapple"
+   },
+   {
+    "h": "Bring it together",
+    "t": "Return the beef to the pan, pour in the sauce and toss. Cook 2–3 minutes until the sauce thickens and the beef is cooked through.",
+    "min": 3,
+    "lbl": "2–3 min"
+   },
+   {
+    "h": "Serve",
+    "t": "Garnish with green onions and sesame seeds and serve over steamed rice or noodles.",
+    "use": "green onions, sesame seeds"
+   }
+  ],
+  "notes": [
+   "Spicy twist: add 1–2 tsp sriracha or chilli garlic sauce to the sauce, and/or sprinkle chilli flakes over the veg while stir-frying."
+  ]
  }
 ]
