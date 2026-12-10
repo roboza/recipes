@@ -491,5 +491,129 @@
    "Handwritten family recipe. Makes two tarts.",
    "The rest of the method is on the next page and still needs to be added."
   ]
+ },
+ {
+  "id": "steak-onion-gravy-skillet",
+  "title": "Steak Pepper Skillet with Onion Gravy",
+  "cats": [],
+  "img": "images/steak-onion-gravy-skillet.jpg",
+  "course": "Main course",
+  "difficulty": "Easy",
+  "serves": 2,
+  "servesGuess": true,
+  "groups": [
+   {
+    "name": "For the steak",
+    "items": [
+     {
+      "q": 2,
+      "t": "ribeye or sirloin steaks, about 2.5 cm thick"
+     },
+     {
+      "t": "Salt and freshly ground black pepper, to taste"
+     },
+     {
+      "q": 2,
+      "u": "tbsp",
+      "t": "olive oil or butter"
+     }
+    ]
+   },
+   {
+    "name": "For the onion gravy",
+    "items": [
+     {
+      "q": 1,
+      "t": "large onion, thinly sliced"
+     },
+     {
+      "q": 2,
+      "t": "cloves garlic, minced"
+     },
+     {
+      "q": 1,
+      "u": "tbsp",
+      "t": "butter"
+     },
+     {
+      "q": 1,
+      "u": "tbsp",
+      "t": "olive oil"
+     },
+     {
+      "q": 1,
+      "u": "tbsp",
+      "t": "cake flour"
+     },
+     {
+      "q": 1,
+      "u": "cup",
+      "t": "beef broth or stock"
+     },
+     {
+      "q": 1,
+      "u": "tsp",
+      "t": "Worcestershire sauce (optional)"
+     },
+     {
+      "q": 0.5,
+      "u": "tsp",
+      "t": "black pepper (adjust to taste)"
+     },
+     {
+      "t": "Salt, to taste"
+     },
+     {
+      "t": "Fresh thyme or parsley, to garnish (optional)"
+     }
+    ]
+   }
+  ],
+  "steps": [
+   {
+    "h": "Prepare the steaks",
+    "t": "Pat the steaks dry with paper towel and season both sides generously with salt and black pepper.",
+    "use": "steaks, salt, pepper"
+   },
+   {
+    "h": "Sear the steaks",
+    "t": "Heat a skillet (cast iron is best) over medium-high heat and add the 2 tbsp oil or butter. Sear the steaks 3–5 minutes per side, depending on thickness and how you like them. Remove and cover loosely with foil.",
+    "min": 4,
+    "lbl": "3–5 min per side",
+    "use": "olive oil or butter"
+   },
+   {
+    "h": "Caramelise the onions",
+    "t": "In the same skillet, add the 1 tbsp butter and 1 tbsp olive oil. Cook the onions over medium heat until caramelised, about 10–12 minutes.",
+    "min": 12,
+    "lbl": "10–12 min",
+    "use": "onion, butter, olive oil"
+   },
+   {
+    "h": "Add garlic and flour",
+    "t": "Stir in the garlic and cook for 30 seconds until fragrant. Sprinkle over the flour, stir to coat and cook for 1–2 minutes.",
+    "min": 2,
+    "lbl": "Flour 1–2 min",
+    "use": "garlic, flour"
+   },
+   {
+    "h": "Make the gravy",
+    "t": "Slowly whisk in the broth until smooth. Add the Worcestershire sauce, pepper and salt, then simmer until thickened, about 3–5 minutes.",
+    "min": 5,
+    "lbl": "3–5 min",
+    "use": "broth, Worcestershire, pepper, salt"
+   },
+   {
+    "h": "Combine and serve",
+    "t": "Return the steaks to the skillet, spoon gravy over them and warm through for 1–2 minutes. Garnish with thyme or parsley and serve straight away with mashed potatoes, roast veg or rice.",
+    "min": 2,
+    "lbl": "1–2 min",
+    "use": "thyme or parsley"
+   }
+  ],
+  "notes": [
+   "Serves 2 is an estimate (one steak each); the original doesn't say.",
+   "Despite the name and photo, the recipe has no peppers — it's peppery from the black pepper. Add sliced red and yellow peppers with the onions if you want it like the picture."
+  ]
  }
 ]
