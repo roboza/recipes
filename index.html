@@ -118,7 +118,7 @@ let RECIPES=[];
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const store={get(k,d){try{const v=localStorage.getItem("rb:"+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem("rb:"+k,JSON.stringify(v))}catch(e){}}};
-const CATS=["Pasta","Light dinner","Desserts"];
+const CATS=["Pasta","Meat mains","Light dinner","Desserts"];
 const S={cat:store.get("cat","All"),serves:{},metric:store.get("metric",false),checked:store.get("checked",{}),done:store.get("done",{}),q:""};
 const app=$("#app");
 

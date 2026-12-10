@@ -495,7 +495,9 @@
  {
   "id": "steak-onion-gravy-skillet",
   "title": "Steak Pepper Skillet with Onion Gravy",
-  "cats": [],
+  "cats": [
+   "Meat mains"
+  ],
   "img": "images/steak-onion-gravy-skillet.jpg",
   "course": "Main course",
   "difficulty": "Easy",
